@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#173e35">
+  <meta name="description" content="Planeador personal de gastos y facturas">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <title>Cuenta Clara · Gastos personales</title>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark" data-icon="wallet"></span><span>Cuenta Clara<small>FINANZAS PERSONALES</small></span></div>
+      <nav class="navigation" aria-label="Navegación principal">
+        <button class="nav-item active" data-view="overview"><span data-icon="grid"></span><span>Resumen</span></button>
+        <button class="nav-item" data-view="receipts"><span data-icon="receipt"></span><span>Facturas</span></button>
+      </nav>
+      <div class="sidebar-foot"><span data-icon="device"></span><div>Guardado local<small>En este dispositivo</small></div></div>
+    </aside>
+    <main>
+      <header class="topbar"><div class="breadcrumb"><span data-icon="grid"></span><span id="crumb">Resumen</span></div><div class="today"><span data-icon="calendar"></span><span id="today"></span></div></header>
+      <div class="content">
+        <section class="page-heading"><div><div class="eyebrow"><span class="dot"></span> PLANEADOR PERSONAL</div><h1 id="page-title">Resumen de gastos</h1><p id="page-subtitle">Consulta tus gastos y organiza tus facturas.</p></div><button class="primary" id="add"><span data-icon="plus"></span> Registrar gasto</button></section>
+        <section id="overview">
+          <div class="summary-grid" id="summaries"></div>
+          <section class="panel chart-panel"><div class="panel-heading"><div><div class="eyebrow">ACTIVIDAD</div><h2>Gastos de la semana</h2><p id="week-label"></p></div><span class="panel-icon" data-icon="chart"></span></div><div id="chart" class="chart" aria-label="Gastos diarios de esta semana"></div></section>
+        </section>
+        <section class="panel receipts-panel"><div class="panel-heading"><div><div class="eyebrow">ARCHIVO</div><h2 id="list-title">Facturas recientes</h2><p id="list-subtitle">Tus últimos gastos registrados.</p></div><button class="text-button" id="see-all">Ver todas <span data-icon="arrow"></span></button></div>
+          <div id="filters" class="filters" hidden><label>Mes <input type="month" id="month-filter"></label><button class="text-button" id="clear-filter">Todos los meses</button></div>
+          <div id="receipt-list"></div>
+        </section>
+        <p class="storage-note">Tus registros se guardan en este navegador. Si compartes el navegador, también compartes los registros.</p>
+      </div>
+    </main>
+  </div>
+  <dialog id="editor"><form id="expense-form"><div class="dialog-heading"><div><div class="eyebrow">FACTURA</div><h2 id="editor-title">Registrar gasto</h2></div><button type="button" class="icon-button" id="close-editor" aria-label="Cerrar"><span data-icon="close"></span></button></div>
+    <label>Descripción<input id="description" required maxlength="100" placeholder="Ej. Supermercado"></label>
+    <div class="form-row"><label>Valor en COP<input id="amount" type="number" min="0.01" step="0.01" required placeholder="0"></label><label>Fecha<input id="date" type="date" required></label></div>
+    <label class="photo-label">Foto de la factura<input id="photo" type="file" accept="image/*"><span class="upload-box"><span data-icon="image"></span><span>Seleccionar foto o tomar una</span></span></label>
+    <img id="preview" alt="Vista previa de la factura" hidden>
+    <p class="form-note">Ingresa el valor de la factura para incluirlo en los totales.</p><p id="form-error" role="alert"></p>
+    <button class="primary save" type="submit">Guardar gasto</button>
+  </form></dialog>
+  <dialog id="detail"><div class="dialog-heading"><h2>Detalle de factura</h2><button class="icon-button" id="close-detail" aria-label="Cerrar"><span data-icon="close"></span></button></div><div id="detail-content"></div><div class="detail-actions"><button class="text-button danger" id="delete">Eliminar</button><button class="primary" id="edit">Editar</button></div><div id="confirm-delete" hidden><p>¿Eliminar esta factura y su foto?</p><button class="text-button" id="cancel-delete">Cancelar</button><button class="text-button danger" id="confirm">Sí, eliminar</button></div></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="domain.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
